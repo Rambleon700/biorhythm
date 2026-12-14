@@ -1,0 +1,1245 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Biorhythm &amp; Training</title>
+<style>
+:root{
+  --bg:#eef2f1; --surface:#ffffff; --surface2:#e6edeb; --ink:#17211f; --muted:#52625e;
+  --line:#cbd8d4; --teal:#0b6e63; --teal-ink:#ffffff; --phys:#c94f24; --emo:#0e7c86; --int:#6653c4;
+  --amber:#9a6206; --amber-bg:#fdf0d3; --green:#177245; --green-bg:#dff2e4; --red:#b42318; --red-bg:#fde3df;
+  --shadow:0 10px 30px rgba(23,33,31,.10); --radius:18px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0e1514;--surface:#18211f;--surface2:#212d2a;--ink:#edf4f1;--muted:#a9bab4;--line:#33443f;
+  --teal:#2ea896;--teal-ink:#06231e;--phys:#ff8a5c;--emo:#45c2cc;--int:#b3a6ff;
+  --amber:#ffcf7d;--amber-bg:#3a2c10;--green:#7ee2a8;--green-bg:#123524;--red:#ffa79d;--red-bg:#3d1712;
+  --shadow:0 10px 30px rgba(0,0,0,.35);}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.55 "Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button,select,input{font:inherit;color:inherit}
+button,select,input:not([type=range]){min-height:44px}
+:focus-visible{outline:3px solid var(--emo);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 16px 56px}
+h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.05;margin:.2em 0 .35em;letter-spacing:-.02em}
+h2{font-size:1.45rem;margin:0 0 .4em;letter-spacing:-.01em}
+h3{font-size:1.05rem;margin:1em 0 .35em}
+p{margin:.45em 0}
+.muted{color:var(--muted)} .small{font-size:.9rem}
+.hero{padding:18px 2px 8px}
+.hero .lede{font-size:1.12rem;max-width:46rem}
+.wave{display:block;width:100%;height:54px;margin:10px 0 2px}
+.notice{border:2px solid var(--amber);background:var(--amber-bg);border-radius:var(--radius);padding:14px 16px;margin:16px 0}
+.notice strong:first-child{color:var(--amber)}
+.redflag{border-color:var(--red);background:var(--red-bg)}
+.redflag strong:first-child{color:var(--red)}
+nav.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+nav.chips a{color:var(--ink);text-decoration:none;background:var(--surface);border:1px solid var(--line);
+  border-radius:999px;padding:10px 16px;min-height:44px;display:inline-flex;align-items:center;font-weight:600}
+section.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:20px;margin:18px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+label{display:block;font-weight:650;margin:12px 0 4px}
+input[type=text],input[type=date],input[type=number],select{width:100%;background:var(--surface);
+  border:1.5px solid var(--line);border-radius:10px;padding:10px 12px}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--teal)}
+.btn{background:var(--teal);color:var(--teal-ink);border:0;border-radius:12px;padding:11px 18px;
+  font-weight:750;cursor:pointer;min-height:44px}
+.btn.secondary{background:var(--surface2);color:var(--ink);border:1.5px solid var(--line)}
+.btn.danger{background:var(--red-bg);color:var(--red);border:1.5px solid var(--red)}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.badge{display:inline-block;background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber);
+  border-radius:999px;padding:2px 10px;font-size:.82rem;font-weight:750;vertical-align:middle}
+.profile{border:1.5px solid var(--line);border-radius:14px;padding:16px;background:var(--surface)}
+.profile.active{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal) inset}
+.profile h3{margin-top:0}
+.datebar{display:grid;grid-template-columns:auto 1fr auto auto;gap:10px;align-items:end;margin-top:16px}
+@media(max-width:640px){.datebar{grid-template-columns:1fr 1fr}.datebar .datefield{grid-column:1/-1;order:-1}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+.tabs button{border:1.5px solid var(--line);background:var(--surface2);border-radius:999px;
+  padding:10px 18px;font-weight:750;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--teal);color:var(--teal-ink);border-color:var(--teal)}
+.gauge{border:1.5px solid var(--line);border-radius:14px;padding:16px}
+.gauge .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.gauge .pct{font:700 2rem/1 ui-monospace,SFMono-Regular,Menlo,monospace}
+.gauge .name{font-weight:800}
+.bar{position:relative;height:16px;background:var(--surface2);border-radius:8px;margin:12px 0 8px;overflow:hidden}
+.bar::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--muted)}
+.bar i{position:absolute;top:0;bottom:0;border-radius:8px}
+.phys{color:var(--phys)} .emo{color:var(--emo)} .int{color:var(--int)}
+.bg-phys{background:var(--phys)} .bg-emo{background:var(--emo)} .bg-int{background:var(--int)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-weight:700;margin:8px 0}
+.legend span::before{content:"";display:inline-block;width:26px;height:4px;border-radius:2px;
+  vertical-align:middle;margin-right:7px;background:currentColor}
+svg.chart{width:100%;height:auto;display:block;background:var(--surface);border:1px solid var(--line);border-radius:12px;touch-action:manipulation}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+td button{background:none;border:0;color:var(--teal);font-weight:700;cursor:pointer;padding:6px 2px;min-height:36px;text-align:left}
+tr.selected td{background:var(--surface2);font-weight:700}
+@media(max-width:480px){table{font-size:.86rem}th,td{padding:8px 4px}}
+.rag{border-radius:14px;padding:18px;border:2px solid}
+.rag.green{background:var(--green-bg);border-color:var(--green)}
+.rag.amber{background:var(--amber-bg);border-color:var(--amber)}
+.rag.red{background:var(--red-bg);border-color:var(--red)}
+.rag .verdict{font-size:1.6rem;font-weight:850}
+.sliderrow{display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:center}
+.sliderrow output{font:700 1.05rem ui-monospace,Menlo,monospace;min-width:3.2em;text-align:right}
+.sliderrow label{grid-column:1/-1;margin-bottom:0}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+@media(max-width:900px){.week{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:420px){.week{grid-template-columns:1fr}}
+.day{border:1.5px solid var(--line);border-radius:12px;padding:12px}
+.day.today{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal) inset}
+.day .dow{font-weight:850}
+.mini{position:relative;height:10px;background:var(--surface2);border-radius:5px;margin:8px 0;overflow:hidden}
+.mini::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--muted)}
+.mini i{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(45deg,var(--phys) 0 5px,transparent 5px 9px)}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-weight:800;font-size:.85rem;border:1.5px solid}
+.pill.green{background:var(--green-bg);color:var(--green);border-color:var(--green)}
+.pill.amber{background:var(--amber-bg);color:var(--amber);border-color:var(--amber)}
+.pill.red{background:var(--red-bg);color:var(--red);border-color:var(--red)}
+.pill.none{background:var(--surface2);color:var(--muted);border-color:var(--line)}
+ul{padding-left:1.25em} li{margin:.35em 0}
+.sources{font-size:.92rem} .sources a{color:var(--teal);font-weight:650}
+#printSummary{display:none;background:#fff;color:#111;border:2px solid #111;border-radius:8px;padding:22px;margin:18px 0}
+#printSummary.show{display:block}
+#printSummary table th,#printSummary table td{border-color:#999}
+.filelabel{display:inline-flex;align-items:center;background:var(--surface2);border:1.5px solid var(--line);
+  border-radius:12px;padding:11px 18px;font-weight:750;cursor:pointer;min-height:44px;margin:0}
+input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+details{border:1.5px solid var(--line);border-radius:12px;padding:6px 14px;margin:10px 0}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+@media print{
+  body{background:#fff} .wrap>*{display:none!important}
+  #printSummary{display:block!important;border:0;box-shadow:none;margin:0;padding:0}
+  @page{margin:14mm}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<header class="hero">
+  <h1>Train by readiness.<br>Chart by curiosity.</h1>
+  <p class="lede">A biorhythm chart for men and women, paired with a sensible readiness check to
+  complement a kettlebell regime — typically Monday to Friday, two 26-minute sessions around
+  <strong>09:30</strong> and <strong>16:15</strong>. The chart is the interesting bit. Your sleep,
+  soreness and recent load make the training decision.</p>
+  <svg class="wave" viewBox="0 0 720 54" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,27 C60,2 120,2 180,27 C240,52 300,52 360,27 C420,2 480,2 540,27 C600,52 660,52 720,27" fill="none" stroke="var(--phys)" stroke-width="3"/>
+    <path d="M0,27 C90,52 180,52 270,27 C360,2 450,2 540,27 C610,46 670,46 720,32" fill="none" stroke="var(--emo)" stroke-width="3"/>
+    <path d="M0,34 C120,4 240,4 360,30 C480,54 600,50 720,20" fill="none" stroke="var(--int)" stroke-width="3"/>
+  </svg>
+  <div class="notice" role="note">
+    <strong>Evidence check, plainly:</strong> classic biorhythm theory — 23-day physical, 28-day
+    emotional and 33-day intellectual cycles counted from your birth date — has been tested many
+    times. A review of 134 studies found no reliable prediction of athletic performance, accidents
+    or other outcomes. Enjoy the chart as a traditional curiosity and a prompt to reflect; never let
+    it decide whether you train hard, skip a session, or judge safety. The Green / Amber / Red
+    guidance below uses your readiness answers only — the biorhythm has zero deciding weight. <a href="#tutorial"><strong>Read the Tutorial for Sceptics</strong></a> for the full story.
+  </div>
+  <nav class="chips" aria-label="Page sections">
+    <a href="#profiles">Profiles &amp; date</a><a href="#today">Today’s chart</a>
+    <a href="#readiness">Readiness</a><a href="#week">Week planner</a>
+    <a href="#women">Women</a><a href="#men">Men</a><a href="#tutorial">Tutorial for Sceptics</a>
+  </nav>
+</header>
+
+<section class="card" id="profiles">
+  <h2>Two profiles, one date</h2>
+  <p class="muted">Date of birth is never required — it only feeds the traditional chart.
+  This standalone file saves profiles, explicitly logged readiness, planner choices and the
+  sceptics tally in this browser on this device only; nothing is sent anywhere. Saved data is not
+  shared across browsers or devices. Clearing browser/site data, using private browsing, or
+  moving or renaming this file may make the saved copy unavailable, depending on the browser.
+  Use <a href="#data">export</a> below for a JSON backup or transfer copy.
+  The sample profiles are clearly labelled demo data — replace or clear them.</p>
+  <p class="notice" id="storageWarning" role="alert" hidden></p>
+  <div class="grid2" id="profileGrid"></div>
+  <div class="datebar">
+    <button class="btn secondary" id="prevDay" type="button">← Day</button>
+    <div class="datefield">
+      <label for="targetDate">Chart date</label>
+      <input type="date" id="targetDate">
+    </div>
+    <button class="btn secondary" id="nextDay" type="button">Day →</button>
+    <button class="btn" id="todayBtn" type="button">Today</button>
+  </div>
+  <div class="tabs" role="group" aria-label="Active profile">
+    <span class="muted" style="align-self:center;font-weight:700">Showing:</span>
+    <button type="button" id="tab0" aria-pressed="true"></button>
+    <button type="button" id="tab1" aria-pressed="false"></button>
+  </div>
+</section>
+
+<section class="card" id="today">
+  <h2 id="todayHeading">The traditional chart</h2>
+  <p class="muted" id="daysLine"></p>
+  <div class="grid3" id="gauges"></div>
+  <div class="legend" aria-hidden="true">
+    <span class="phys">Physical · 23 days</span>
+    <span class="emo">Emotional · 28 days</span>
+    <span class="int">Intellectual · 33 days</span>
+  </div>
+  <div id="chartBox"></div>
+  <div class="sliderrow">
+    <label for="scrub">Scrub the 60-day chart (14 days back, 45 forward)</label>
+    <input type="range" id="scrub" min="-14" max="45" step="1" value="0">
+    <output id="scrubOut" for="scrub"></output>
+  </div>
+  <p class="small muted" id="chartReadout" aria-live="polite"></p>
+  <h3>Next 14 days</h3>
+  <div id="fortnight"></div>
+  <h3>Two profiles compared</h3>
+  <div id="compat"></div>
+</section>
+
+<section class="card" id="readiness">
+  <h2>Daily readiness — this makes the call</h2>
+  <p class="muted">Answer for <strong id="readyWho"></strong> on the chart date. Pain, illness and
+  red-flag symptoms override everything, including this score. The verdict below is a
+  <strong>preview</strong> — nothing is recorded until you press the Log button, so browsing dates
+  never invents entries. To back-date, choose the earlier chart date first, then log.</p>
+  <div class="grid2">
+    <div>
+      <label for="r-sleepHours">Sleep last night (hours)</label>
+      <input type="number" id="r-sleepHours" min="0" max="16" step="0.25" inputmode="decimal">
+      <div class="sliderrow"><label for="r-sleepQuality">Sleep quality (1 poor – 5 great)</label>
+        <input type="range" id="r-sleepQuality" min="1" max="5" step="1"><output id="o-sleepQuality"></output></div>
+      <div class="sliderrow"><label for="r-soreness">Muscle soreness (0 none – 10 severe)</label>
+        <input type="range" id="r-soreness" min="0" max="10" step="1"><output id="o-soreness"></output></div>
+      <div class="sliderrow"><label for="r-energy">Energy (1 flat – 5 buzzing)</label>
+        <input type="range" id="r-energy" min="1" max="5" step="1"><output id="o-energy"></output></div>
+    </div>
+    <div>
+      <div class="sliderrow"><label for="r-stress">Mood / stress (1 calm – 5 overwhelmed)</label>
+        <input type="range" id="r-stress" min="1" max="5" step="1"><output id="o-stress"></output></div>
+      <div class="sliderrow"><label for="r-yesterdayRpe">Yesterday’s hardest session, RPE (0 rest – 10 maximal)</label>
+        <input type="range" id="r-yesterdayRpe" min="0" max="10" step="1"><output id="o-yesterdayRpe"></output></div>
+      <label for="r-pain">Pain today</label>
+      <select id="r-pain">
+        <option value="none">None</option>
+        <option value="mild">Mild niggle, moving normally</option>
+        <option value="moderate">Moderate — changing how I move</option>
+        <option value="severe">Severe, sharp, or new joint pain</option>
+      </select>
+      <label for="r-illness">Illness today</label>
+      <select id="r-illness">
+        <option value="none">Well</option>
+        <option value="mild">Mild sniffle, above the neck only</option>
+        <option value="systemic">Fever, chest cough, body aches or stomach upset</option>
+      </select>
+    </div>
+  </div>
+  <div id="ragBox" style="margin-top:18px" aria-live="polite"></div>
+  <div class="btnrow">
+    <button class="btn" id="logReadinessBtn" type="button">Log readiness</button>
+    <button class="btn secondary" id="removeReadinessBtn" type="button" hidden>Remove logged entry</button>
+  </div>
+  <p class="small muted" id="logStatus" aria-live="polite"></p>
+  <div class="notice redflag" role="alert">
+    <strong>Stop and seek urgent care</strong> for chest pain or pressure, faintness or dizziness,
+    severe breathlessness, palpitations that don’t settle, or sudden sharp pain. This page gives
+    general training guidance, not medical advice or diagnosis.
+  </div>
+  <h3>Warm-up and load rules that always apply</h3>
+  <ul>
+    <li><strong>Warm up 5–8 minutes:</strong> easy bike/walk, goblet-squat prying, halos, dead bugs,
+    light deadlifts or swings. A wall sit (build towards 2 minutes) is a fine finisher to the
+    warm-up <em>only if you’re already accustomed to it</em> — otherwise start with 20–30 seconds
+    or swap in a supported sit-to-stand.</li>
+    <li><strong>Effort:</strong> most kettlebell work at RPE 5–8, leaving 2–4 reps in reserve.
+    Grinding maximal reps is rarely needed for general strength.</li>
+    <li><strong>Spacing:</strong> give the same muscle groups roughly 48 hours after a hard session
+    before hammering them again; alternate hinge, press, squat and carry emphasis across the week.</li>
+    <li><strong>Lighter weeks:</strong> every 4–6 weeks, consider a deload — same movements, about
+    half the sets, bells a size down — especially if soreness and sleep have been drifting.</li>
+  </ul>
+</section>
+
+<section class="card" id="week">
+  <h2>Week planner</h2>
+  <p class="muted">The dashed bar is the traditional physical cycle for the active profile — context
+  only. The coloured pill is readiness you’ve explicitly logged for that day — switch the chart
+  date, answer the readiness questions, then press “Log readiness” to fill a day in. Days you
+  haven’t logged show “No readiness yet”, however much you browse them.</p>
+  <div class="week" id="weekGrid"></div>
+</section>
+
+<section class="card" id="women">
+  <h2>Women: symptoms lead, calendar follows</h2>
+  <p>There is a real menstrual cycle, unlike the 28-day “emotional” biorhythm it’s sometimes confused
+  with. But when researchers pooled 78 studies, average exercise performance differed only trivially
+  between cycle phases, with wide variation between individuals — so there is no honest rule like
+  “strength in the follicular phase, endurance in the luteal phase” for everyone. What reliably
+  matters is how <em>you</em> feel: cramps, headache, fatigue, mood and sleep. Track symptoms, adjust
+  on the day, and let your own log over a few cycles teach you your pattern.</p>
+  <p class="muted">Optional tracking for the active profile (<strong id="womenWho"></strong>). Leave it
+  blank if it doesn’t apply — perimenopause, menopause, hormonal contraception and irregular cycles
+  all make calendar estimates unreliable, and that’s fine: symptom-led training still works.</p>
+  <div class="grid2">
+    <div>
+      <label for="w-lastPeriod">First day of last period (optional)</label>
+      <input type="date" id="w-lastPeriod">
+      <label for="w-cycleLen">Usual cycle length, days</label>
+      <input type="number" id="w-cycleLen" min="15" max="60" step="1" inputmode="numeric">
+      <div id="womenEstimate" style="margin-top:14px"></div>
+    </div>
+    <div id="symptomBox"></div>
+  </div>
+  <h3>Practical adjustments</h3>
+  <ul>
+    <li>Cramps or backache: heat, gentle movement and walking often help; swap heavy hinges and
+    high-impact work for carries, presses or mobility if symptoms demand it.</li>
+    <li>Fatigue or poor sleep: treat it like any Amber readiness day — fewer sets, longer rests,
+    RPE capped around 6.</li>
+    <li>Headache: hydrate, check you’ve eaten, avoid maximal straining and breath-holding.</li>
+    <li>General nutrition: regular meals with iron-rich foods (meat, beans, lentils, fortified
+    cereals, leafy greens with vitamin C) support training; this is general information, not a
+    prescription.</li>
+    <li>See a clinician for very heavy or prolonged bleeding, severe pain, bleeding between
+    periods, cycles that become very irregular, or periods that stop — don’t just train through it.</li>
+  </ul>
+</section>
+
+<section class="card" id="men">
+  <h2>Men: no monthly cycle — daily rhythm and recovery instead</h2>
+  <p>Men don’t have a monthly hormonal cycle to programme around, and this page won’t invent one.
+  What is real is a <strong>daily</strong> rhythm: testosterone is typically highest in the early
+  morning and falls through the day, yet maximal strength and power test scores often peak in the
+  afternoon or early evening as body temperature rises. In practice the best training time is the
+  one you’ll actually keep — habit and adherence beat chasing a hormonal window, and your body
+  adapts to the time you train regularly.</p>
+  <ul>
+    <li><strong>Using a 09:30 / 16:15 split:</strong> make the morning session the skill and
+    technique work (get-ups, presses, crisp moderate swings) after a thorough warm-up, and let the
+    16:15 session carry the heavier hinge or carry work when you feel strongest — or reverse it if
+    mornings are plainly your best time. Judge by your log, not the clock alone.</li>
+    <li><strong>Sleep is the lever:</strong> short or broken sleep blunts next-day performance and
+    recovery more reliably than any chart. Protect a regular wake time and wind-down.</li>
+    <li><strong>Recovery with age:</strong> tendons and joints often need longer between hard
+    sessions as the years add up. Keep the 48-hour spacing, progress load in small steps (a bell
+    size, or a rep or two per set), and schedule lighter weeks before you’re forced into them.</li>
+    <li><strong>Load management:</strong> increase only one thing at a time — weight, sets, or
+    density — and let readiness, not pride, set the day’s ceiling.</li>
+  </ul>
+</section>
+
+<section class="card" id="tutorial">
+  <h2>Tutorial for Sceptics</h2>
+  <p>A fair hearing, in plain English. Biorhythm charts have been enjoyed for over a century, and
+  plenty of thoughtful people find them a useful prompt to pause and reflect. This tutorial explains
+  exactly what the theory claims, what would count as evidence for it, what studies actually found,
+  and how to test it honestly against your own training log — without mocking anyone, and without
+  pretending the chart can do things it can’t.</p>
+
+  <h3>1. What classic biorhythm claims</h3>
+  <p>The claim is that from the moment of birth, three fixed sine waves run through your whole life,
+  unchanged by sleep, illness, training, age or season:</p>
+  <ul>
+    <li><strong>Physical — 23 days:</strong> said to govern strength, stamina and coordination.</li>
+    <li><strong>Emotional — 28 days:</strong> said to govern mood, sensitivity and creativity.</li>
+    <li><strong>Intellectual — 33 days:</strong> said to govern focus, memory and logic.</li>
+  </ul>
+  <p>When a wave is <strong>high</strong> (near +100%) you are supposedly at your best in that area;
+  when <strong>low</strong> (near −100%), below par; and on <strong>critical days</strong>, when a
+  curve crosses zero, supposedly unstable and accident-prone. That is the whole theory — there is no
+  hormone, organ or measurement behind the numbers, just your birth date and trigonometry:</p>
+  <p><code>value = sin(2π × days since birth ÷ period)</code></p>
+  <p><strong>Worked example.</strong> Someone born on 1 January 2000, checked on 7 January 2000, is
+  6 days old. Physical: sin(2π × 6 ÷ 23) = <strong>+99.8%</strong>. Emotional:
+  sin(2π × 6 ÷ 28) = <strong>+97.5%</strong>. Intellectual: sin(2π × 6 ÷ 33) =
+  <strong>+91.0%</strong>. A “triple high” — the theory’s best possible day. The calculator above
+  does exactly this arithmetic for any birth date, using date-only counting so leap years and time
+  zones can’t shift the result.</p>
+
+  <h3>2. A brief history</h3>
+  <p>In the 1890s the Berlin physician <strong>Wilhelm Fliess</strong> proposed 23-day and 28-day
+  cycles in human life; the psychologist <strong>Hermann Swoboda</strong> reported similar periods
+  from his own observations. In the 1920s the teacher <strong>Alfred Teltscher</strong> added the
+  33-day intellectual cycle, based on students’ exam performance. The idea boomed in the 1970s —
+  printed charts, pocket calculators, even arcade machines — and lives on today in apps and websites
+  like this one. Popularity, though, is not the same as evidence: the theory was widely used long
+  before it was carefully tested.</p>
+
+  <h3>3. What would count as evidence?</h3>
+  <p>Biorhythm theory is unusually testable for a popular belief: it makes precise predictions in
+  advance. A fair test would need:</p>
+  <ul>
+    <li><strong>Predictions written down before the event</strong> (pre-registration), not matched to
+    the chart afterwards. Almost any day can be explained after the fact.</li>
+    <li><strong>Blinded scoring</strong> — the person rating performance or mood shouldn’t know
+    whether it was a high, low or critical day, or expectations colour the rating.</li>
+    <li><strong>Base rates.</strong> Critical days are common: each cycle crosses zero twice per
+    period, so on roughly <strong>one day in five</strong> at least one of your three cycles is
+    crossing. With three waves, something is nearly always high, low or critical — a “hit” is easy
+    to find by chance.</li>
+    <li><strong>Counting all the comparisons.</strong> Three cycles × high/low/critical × many
+    possible outcomes (strength, mood, accidents, exams…) means some matches will occur by luck
+    alone. Cherry-picking the matches and forgetting the misses — <em>confirmation bias</em> — makes
+    any chart look accurate.</li>
+    <li><strong>Regression to the mean:</strong> after an unusually bad day, the next day is usually
+    better whatever the chart says, which can feel like the wave “turning”.</li>
+    <li><strong>Vague labels (the Barnum effect):</strong> “emotional low — you may feel sensitive
+    today” fits almost everyone on almost any day, so it feels personally accurate.</li>
+    <li><strong>Placebo, nocebo and self-fulfilling behaviour:</strong> believing it’s a peak day can
+    make you attack a session and perform better; believing it’s a critical day can make you tense,
+    hesitant or skip training — the belief changes the outcome, not the wave.</li>
+  </ul>
+
+  <h3>4. What studies and reviews found</h3>
+  <p>When researchers ran those fair tests — on athletic performance, accidents, exam results and
+  more — the chart performed no better than chance. The most comprehensive review, by psychologist
+  <strong>Terence Hines (1998)</strong>, examined <strong>134 studies</strong>, published and
+  unpublished. Ninety-nine found no support at all. The 35 that reported some support turned out, on
+  close inspection, to contain methodological and statistical errors big enough to explain their
+  results. His conclusion was blunt: biorhythm theory is not valid.</p>
+  <p>Why doesn’t one small positive study overturn that? Because with small samples and many possible
+  comparisons, a few “significant” results are <em>expected</em> by chance — that’s precisely why we
+  weigh the whole record, and why better-designed, blinded studies count for more than loose ones.
+  A single study finding what 99 others didn’t is a reason to re-test carefully, not to declare the
+  theory proven.</p>
+
+  <h3>5. Biorhythm vs real body rhythms</h3>
+  <p>Your body genuinely runs on cycles — they just aren’t fixed sine waves from your birth date:</p>
+  <ul>
+    <li><strong>Circadian rhythm (~24 hours):</strong> a real internal clock driving sleepiness,
+    body temperature and hormone release across the day. Measurable, and shifted by light, travel
+    and shift work.</li>
+    <li><strong>Sleep pressure:</strong> the longer you’re awake, the stronger the drive to sleep;
+    a short night reliably dents next-day performance.</li>
+    <li><strong>Menstrual cycle:</strong> real hormonal changes over roughly a month, but length
+    varies between women and between cycles — it is not a fixed 28-day wave, and it is not the
+    “emotional biorhythm”.</li>
+    <li><strong>Training adaptation and recovery:</strong> hard sessions create fatigue, then fitness
+    as you recover over days. Soreness, illness and recent load move your readiness far more
+    reliably than any birth-date arithmetic.</li>
+  </ul>
+  <p>The word “cycle” doesn’t automatically mean a fixed wave: real rhythms respond to your life.
+  The biorhythm waves, by design, never do — the same chart would be drawn for you whether you slept
+  eight hours or none.</p>
+
+  <h3>6. Men and women, specifically</h3>
+  <ul>
+    <li>There is <strong>no evidence men have a 23-day physical cycle</strong>, and no monthly male
+    hormonal cycle to programme training around. Men do have <em>daily</em> variation — testosterone
+    typically peaks in the early morning, while strength and power test scores often peak in the
+    afternoon — but a daily rhythm is not a monthly performance cycle.</li>
+    <li>There is <strong>no evidence women’s performance follows a universal 28-day biorhythm</strong>.
+    Menstrual cycles vary in length, and when 78 studies were pooled, average performance differences
+    between cycle phases were trivial, with wide individual variation. Symptoms — cramps, headache,
+    fatigue, poor sleep — are the honest guide, which is why this page tracks symptoms rather than
+    prescribing by phase.</li>
+    <li>For both sexes, sleep, soreness, stress, illness and recent load are the variables with real
+    evidence behind them. That’s what the readiness check uses.</li>
+  </ul>
+
+  <h3>7. A fair 8–12 week self-test</h3>
+  <p>Don’t take anyone’s word for it — including this page’s. Test it against your own log:</p>
+  <ol>
+    <li><strong>Decide the rules first.</strong> Pick one outcome you’ll judge by — session RPE at a
+    fixed bell weight, reps in a standard set, wall-sit comfort, sleep quality, morning soreness —
+    and what counts as the chart “predicting” it (for example, physical above +50% should mean an
+    easier-than-usual session).</li>
+    <li><strong>Record the prediction before the session</strong>, ideally before looking at how you
+    feel, so readiness can’t quietly rewrite the forecast.</li>
+    <li><strong>Log every training day</strong> for 8–12 weeks — hits and misses alike. A test that
+    only records memorable days proves nothing.</li>
+    <li><strong>Compare high, low and critical days</strong> at the end, and ask whether the chart
+    predicted anything <em>beyond</em> what sleep and soreness already told you.</li>
+    <li><strong>Interpret cautiously.</strong> A few dozen sessions can show a pattern by luck;
+    treat a “hit rate” near chance as the answer it is.</li>
+    <li><strong>Stop if it backfires.</strong> If checking the chart makes you anxious, hesitant or
+    inclined to skip sessions, drop the experiment — that nocebo effect is real even if the waves
+    aren’t.</li>
+  </ol>
+  <div class="grid2">
+    <div>
+      <label for="tally-cat">Today’s chart prediction (physical cycle)</label>
+      <select id="tally-cat">
+        <option value="high">High (above +50%)</option>
+        <option value="low">Low (below −50%)</option>
+        <option value="critical">Critical crossing (near 0%)</option>
+        <option value="mid">In between</option>
+      </select>
+      <label for="tally-outcome">Did the session match the prediction?</label>
+      <select id="tally-outcome">
+        <option value="hit">Yes — matched</option>
+        <option value="miss">No — didn’t match</option>
+      </select>
+      <div class="btnrow">
+        <button class="btn secondary" id="tally-add" type="button">Add to tally</button>
+        <button class="btn secondary" id="tally-clear" type="button">Clear tally</button>
+      </div>
+      <p class="small muted">The tally saves in this browser on this device, like the profiles and
+      logged readiness. Export at the bottom of the page for a backup or to move it elsewhere.</p>
+    </div>
+    <div id="tallyBox" aria-live="polite"></div>
+  </div>
+  <h3>Sceptic checklist</h3>
+  <ul>
+    <li>Was the prediction written down <em>before</em> the outcome was known?</li>
+    <li>Are all days counted, or only the memorable hits?</li>
+    <li>How often would this happen by chance anyway (base rate)?</li>
+    <li>Could sleep, soreness, illness or load explain it more simply?</li>
+    <li>Is the claim specific enough that it could ever be wrong?</li>
+    <li>Does the evidence come from blinded, pre-registered tests — or testimonials?</li>
+  </ul>
+  <h3>Questions to ask any biorhythm claim</h3>
+  <ul>
+    <li>“What exactly will happen, on which day, measured how?”</li>
+    <li>“How many times was it wrong?”</li>
+    <li>“Would you bet on it in advance, blinded, over 50 days?”</li>
+    <li>“What result would convince you the theory doesn’t work?”</li>
+  </ul>
+
+  <h3>8. Using this page sensibly</h3>
+  <p>Enjoy the chart as entertainment and a reflection prompt — “the wave says low; how do I actually
+  feel?” is a fine question. Let the <strong>readiness answers</strong> (sleep, soreness, energy,
+  stress, pain, illness, yesterday’s load) set the day’s training, and let red-flag symptoms —
+  chest pain, faintness, severe breathlessness, sudden sharp pain — override everything, chart and
+  score alike.</p>
+
+  <h3>9. Quiz &amp; FAQ</h3>
+  <details><summary><strong>“But it feels accurate for me?”</strong></summary>
+    <p>That feeling is real, and it has ordinary explanations: three waves mean something always
+    fits, vague labels fit everyone, we remember hits and forget misses, and believing in a peak or
+    critical day changes how we behave. The self-test above is the way to check whether the feeling
+    survives counting <em>all</em> the days.</p></details>
+  <details><summary><strong>“What about critical days — should I be careful?”</strong></summary>
+    <p>Studies of accidents and performance found critical days no more dangerous than any other.
+    Be careful on the days that actually warrant it: poor sleep, illness, pain, rushing, unfamiliar
+    heavy loads. Those are measurable; the zero-crossing is not.</p></details>
+  <details><summary><strong>“Should I skip training on a low day?”</strong></summary>
+    <p>Not because of the chart. Skip or ease off because readiness says so — bad sleep, high
+    soreness, illness, pain. Plenty of personal bests have been set on supposedly “low” days, and
+    the research says the wave had nothing to do with either outcome.</p></details>
+  <details><summary><strong>“Why did athletes and teams use it?”</strong></summary>
+    <p>It offered a simple, confident-looking system at a time when sports science was young, and
+    confidence itself can help performance. When teams and researchers tested it properly, results
+    matched chance — which is why modern programmes are built on load, sleep and readiness instead.</p></details>
+  <details><summary><strong>“Can it diagnose hormones or health?”</strong></summary>
+    <p>No. The chart contains no information about your body beyond your birth date. Hormonal or
+    health concerns need proper assessment and, where appropriate, blood tests arranged by a
+    clinician — never a sine wave.</p></details>
+  <details><summary><strong>Quiz: a cycle crosses zero twice per period. Roughly how often is at
+    least one of your three cycles on a critical crossing?</strong></summary>
+    <p>About one day in five (≈20%). That’s why “something was critical that day” is weak evidence:
+    it’s true of a fifth of all days, good and bad alike.</p></details>
+
+  <h3>Sources</h3>
+  <ul class="sources">
+    <li>Hines TM (1998), “Comprehensive review of biorhythm theory”, <em>Psychological Reports</em> —
+    134 studies reviewed, no support found.
+    <a href="https://trid.trb.org/View/649039" target="_blank" rel="noopener">Summary</a></li>
+    <li>McNulty KL et al. (2020), menstrual cycle phase and exercise performance, <em>Sports
+    Medicine</em> — trivial average effect; personalise by symptoms.
+    <a href="https://pubmed.ncbi.nlm.nih.gov/32661839" target="_blank" rel="noopener">PubMed</a></li>
+    <li>Knaier R et al. (2022), diurnal variation in endurance and strength performance,
+    <em>Medicine &amp; Science in Sports &amp; Exercise</em> — power/jump peaks often afternoon–evening.
+    <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10308487/" target="_blank" rel="noopener">Full text</a></li>
+    <li>Morning testosterone peak in men (circadian study).
+    <a href="https://pubmed.ncbi.nlm.nih.gov/496034/" target="_blank" rel="noopener">PubMed</a></li>
+  </ul>
+</section>
+
+<section class="card" id="data">
+  <h2>Your data &amp; one-page summary</h2>
+  <p class="muted">Profiles, explicitly logged readiness, planner choices and the sceptics tally
+  save in this browser on this device only; nothing is sent anywhere and the saved copy is not
+  shared across browsers or devices. Clearing browser/site data, using private browsing, or
+  moving or renaming this file may make it unavailable, depending on the browser. Export a JSON
+  file as a backup or to move your data; import brings it back and saves it here. Clearing below
+  removes everything from the page and deletes the browser-saved copy.</p>
+  <p class="small muted" id="storageStatus" aria-live="polite"></p>
+  <div class="btnrow">
+    <button class="btn secondary" id="exportBtn" type="button">Export JSON</button>
+    <label class="filelabel" for="importFile">Import JSON</label>
+    <input type="file" id="importFile" accept="application/json,.json">
+    <button class="btn secondary" id="printBtn" type="button">Prepare one-page summary</button>
+    <button class="btn danger" id="clearBtn" type="button">Clear everything</button>
+  </div>
+  <p class="small muted" id="dataMsg" aria-live="polite"></p>
+</section>
+
+<section id="printSummary" aria-label="Printable one-page summary"></section>
+
+</main>
+
+<script>
+"use strict";
+/* ---------- date-only arithmetic (UTC, so DST/time zones can't shift a day) ---------- */
+function parseISO(s){
+  if(!s) return null;
+  var p=s.split("-"); if(p.length!==3) return null;
+  var y=+p[0],m=+p[1],d=+p[2];
+  if(!y||m<1||m>12||d<1||d>31) return null;
+  var t=Date.UTC(y,m-1,d), dt=new Date(t);
+  if(dt.getUTCFullYear()!==y||dt.getUTCMonth()!==m-1||dt.getUTCDate()!==d) return null;
+  return t;
+}
+function toISO(t){ var d=new Date(t);
+  function p(n){return (n<10?"0":"")+n;}
+  return d.getUTCFullYear()+"-"+p(d.getUTCMonth()+1)+"-"+p(d.getUTCDate()); }
+function addDaysISO(s,n){ var t=parseISO(s); return t===null?null:toISO(t+n*86400000); }
+function diffDays(fromISO,toISODate){ var a=parseISO(fromISO),b=parseISO(toISODate);
+  return (a===null||b===null)?null:Math.round((b-a)/86400000); }
+function todayISO(){ var d=new Date();
+  function p(n){return (n<10?"0":"")+n;}
+  return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate()); }
+function fmtDate(s){ var t=parseISO(s); if(t===null) return "—";
+  return new Date(t).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric",timeZone:"UTC"}); }
+function fmtShort(s){ var t=parseISO(s); if(t===null) return "—";
+  return new Date(t).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"}); }
+
+/* ---------- biorhythm maths ---------- */
+var CYCLES=[
+  {key:"phys",name:"Physical",period:23,cls:"phys",blurb:"Strength, stamina, coordination — in the traditional story."},
+  {key:"emo",name:"Emotional",period:28,cls:"emo",blurb:"Mood, sensitivity, creativity — in the traditional story."},
+  {key:"int",name:"Intellectual",period:33,cls:"int",blurb:"Focus, memory, logic — in the traditional story."}
+];
+function cycleValue(daysSinceBirth,period){ return Math.sin(2*Math.PI*daysSinceBirth/period)*100; }
+function phaseLabel(days,period){
+  var v=cycleValue(days,period), rising=Math.cos(2*Math.PI*days/period)>0;
+  if(Math.abs(v)<12) return "Critical crossing";
+  if(v>=70) return "High / peak";
+  if(v<=-70) return "Low / trough";
+  return (rising?"Rising":"Falling")+(v>0?" (above zero)":" (below zero)");
+}
+function bioFor(dob,dateISO){
+  var t=diffDays(dob,dateISO); if(t===null||t<0) return null;
+  var out={days:t};
+  CYCLES.forEach(function(c){ out[c.key]=cycleValue(t,c.period); out[c.key+"Phase"]=phaseLabel(t,c.period); });
+  return out;
+}
+window.BioCalc={diffDays:diffDays,cycleValue:cycleValue,bioFor:bioFor,addDaysISO:addDaysISO};
+
+/* ---------- state (restored from browser-local storage when available) ---------- */
+function blankReadiness(){return{sleepHours:7.5,sleepQuality:3,soreness:3,energy:3,stress:3,yesterdayRpe:6,pain:"none",illness:"none"};}
+function blankWomen(){return{lastPeriod:"",cycleLen:28,symptoms:{cramps:0,headache:0,fatigue:0,mood:0,sleep:0}};}
+var state={
+  active:0, date:todayISO(), anchor:todayISO(),
+  profiles:[
+    {name:"Alex (demo)",sex:"man",dob:"1970-05-14",demo:true,readiness:blankReadiness(),women:blankWomen()},
+    {name:"Sam (demo)",sex:"woman",dob:"1972-09-02",demo:true,readiness:blankReadiness(),women:blankWomen()}
+  ],
+  entries:{}, /* "profile|date" -> {score,rag} */
+  tally:{high:{hit:0,miss:0},low:{hit:0,miss:0},critical:{hit:0,miss:0},mid:{hit:0,miss:0}},
+  planned:{0:"Two sessions",1:"Two sessions",2:"Two sessions",3:"Two sessions",4:"Two sessions",5:"Rest / walk",6:"Rest / walk"}
+};
+var $=function(id){return document.getElementById(id);};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+  return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function pct(v){return (v>0?"+":"")+Math.round(v)+"%";}
+
+/* ---------- profiles ---------- */
+function renderProfiles(){
+  $("profileGrid").innerHTML=state.profiles.map(function(p,i){
+    return '<div class="profile'+(i===state.active?" active":"")+'">'+
+      '<h3>Profile '+(i===0?"A":"B")+(p.demo?' <span class="badge">demo sample</span>':"")+'</h3>'+
+      '<label for="p'+i+'-name">Display name</label>'+
+      '<input type="text" id="p'+i+'-name" value="'+esc(p.name)+'" autocomplete="off">'+
+      '<label for="p'+i+'-sex">Sex</label>'+
+      '<select id="p'+i+'-sex">'+
+        '<option value="man"'+(p.sex==="man"?" selected":"")+'>Man</option>'+
+        '<option value="woman"'+(p.sex==="woman"?" selected":"")+'>Woman</option>'+
+        '<option value="unspecified"'+(p.sex==="unspecified"?" selected":"")+'>Prefer not to say</option>'+
+      '</select>'+
+      '<label for="p'+i+'-dob">Date of birth (optional, chart only)</label>'+
+      '<input type="date" id="p'+i+'-dob" value="'+esc(p.dob)+'">'+
+      '<p class="small muted">'+(p.dob?("Age on chart date: "+ageOn(p.dob,state.date)):"No birth date — readiness and planner still work.")+'</p>'+
+    '</div>';
+  }).join("");
+  state.profiles.forEach(function(p,i){
+    $("p"+i+"-name").addEventListener("input",function(e){p.name=e.target.value;p.demo=false;saveState();syncTabs();renderHeadings();renderPrint();});
+    $("p"+i+"-sex").addEventListener("change",function(e){p.sex=e.target.value;p.demo=false;saveState();renderProfiles();renderAll(false);});
+    $("p"+i+"-dob").addEventListener("change",function(e){p.dob=e.target.value;p.demo=false;saveState();renderProfiles();renderAll(false);});
+  });
+  syncTabs();
+}
+function ageOn(dob,dateISO){
+  var t=diffDays(dob,dateISO); if(t===null||t<0) return "—";
+  var b=new Date(parseISO(dob)),d=new Date(parseISO(dateISO));
+  var age=d.getUTCFullYear()-b.getUTCFullYear();
+  if(d.getUTCMonth()<b.getUTCMonth()||(d.getUTCMonth()===b.getUTCMonth()&&d.getUTCDate()<b.getUTCDate())) age--;
+  return age+" years ("+t.toLocaleString("en-GB")+" days)";
+}
+function syncTabs(){
+  $("tab0").textContent=state.profiles[0].name||"Profile A";
+  $("tab1").textContent=state.profiles[1].name||"Profile B";
+  $("tab0").setAttribute("aria-pressed",state.active===0?"true":"false");
+  $("tab1").setAttribute("aria-pressed",state.active===1?"true":"false");
+}
+function renderHeadings(){
+  var p=state.profiles[state.active];
+  $("todayHeading").textContent="The traditional chart — "+(p.name||"Profile")+", "+fmtDate(state.date);
+  $("readyWho").textContent=p.name||"the active profile";
+  $("womenWho").textContent=p.name||"the active profile";
+}
+
+/* ---------- gauges, chart, table, compatibility ---------- */
+function barHTML(v,cls){
+  var left=v>=0?50:50+v/2, width=Math.abs(v)/2;
+  return '<div class="bar" role="img" aria-label="'+Math.round(v)+' percent"><i class="bg-'+cls+
+    '" style="left:'+left+'%;width:'+width+'%"></i></div>';
+}
+function renderGauges(){
+  var p=state.profiles[state.active], bio=bioFor(p.dob,state.date);
+  if(!bio){
+    $("daysLine").textContent="Add a date of birth for "+(p.name||"this profile")+" to draw the traditional chart. Readiness below works without one.";
+    $("gauges").innerHTML=""; $("chartBox").innerHTML=""; $("fortnight").innerHTML="";
+    $("chartReadout").textContent=""; renderCompat(); return;
+  }
+  $("daysLine").textContent=fmtDate(state.date)+" is day "+bio.days.toLocaleString("en-GB")+
+    " since birth for "+(p.name||"this profile")+". Percentages are the sine-wave position, −100% to +100% — tradition, not measurement.";
+  $("gauges").innerHTML=CYCLES.map(function(c){
+    return '<div class="gauge"><div class="top"><span class="name '+c.cls+'">'+c.name+' · '+c.period+'d</span>'+
+      '<span class="pct '+c.cls+'">'+pct(bio[c.key])+'</span></div>'+barHTML(bio[c.key],c.cls)+
+      '<strong>'+bio[c.key+"Phase"]+'</strong><p class="small muted">'+c.blurb+'</p></div>';
+  }).join("");
+  renderChart(bio); renderFortnight(); renderCompat();
+  $("chartReadout").textContent="Selected "+fmtDate(state.date)+": physical "+pct(bio.phys)+
+    ", emotional "+pct(bio.emo)+", intellectual "+pct(bio.int)+".";
+  $("scrubOut").textContent=fmtShort(state.date);
+}
+function renderChart(bio){
+  var p=state.profiles[state.active], W=720,H=300,padL=44,padR=14,padT=16,padB=34;
+  var x0=-14,x1=45;
+  function X(off){return padL+(off-x0)/(x1-x0)*(W-padL-padR);}
+  function Y(v){return padT+(100-v)/200*(H-padT-padB);}
+  var s='<svg class="chart" id="bioChart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="60-day biorhythm chart for '+
+    esc(p.name||"profile")+' around '+esc(fmtDate(state.anchor))+'">';
+  [-100,-50,0,50,100].forEach(function(v){
+    s+='<line x1="'+padL+'" x2="'+(W-padR)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line)" stroke-width="'+(v===0?2:1)+'"/>';
+    s+='<text x="'+(padL-6)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="12" fill="var(--muted)">'+v+'</text>';
+  });
+  [-14,0,15,30,45].forEach(function(off){
+    s+='<text x="'+X(off)+'" y="'+(H-10)+'" text-anchor="middle" font-size="12" fill="var(--muted)">'+
+      esc(fmtShort(addDaysISO(state.anchor,off)))+'</text>';
+  });
+  var todayOff=diffDays(state.anchor,todayISO());
+  if(todayOff>=x0&&todayOff<=x1){
+    s+='<line x1="'+X(todayOff)+'" x2="'+X(todayOff)+'" y1="'+padT+'" y2="'+(H-padB)+
+      '" stroke="var(--muted)" stroke-dasharray="3 5" stroke-width="1.5"/>';
+    s+='<text x="'+X(todayOff)+'" y="'+(padT-4)+'" text-anchor="middle" font-size="11" fill="var(--muted)">today</text>';
+  }
+  var selOff=diffDays(state.anchor,state.date);
+  s+='<line x1="'+X(selOff)+'" x2="'+X(selOff)+'" y1="'+padT+'" y2="'+(H-padB)+'" stroke="var(--ink)" stroke-width="2"/>';
+  CYCLES.forEach(function(c){
+    var d="";
+    for(var off=x0;off<=x1;off+=0.25){
+      var days=diffDays(p.dob,addDaysISO(state.anchor,Math.floor(off)))+(off-Math.floor(off));
+      var v=cycleValue(days,c.period);
+      d+=(off===x0?"M":"L")+X(off).toFixed(1)+","+Y(v).toFixed(1)+" ";
+    }
+    s+='<path d="'+d+'" fill="none" stroke="var(--'+c.cls+')" stroke-width="3" stroke-linejoin="round"/>';
+    s+='<circle cx="'+X(selOff)+'" cy="'+Y(bio[c.key])+'" r="6" fill="var(--'+c.cls+')" stroke="var(--surface)" stroke-width="2"/>';
+  });
+  s+="</svg>";
+  $("chartBox").innerHTML=s;
+  $("bioChart").addEventListener("pointerdown",function(e){
+    var r=e.currentTarget.getBoundingClientRect();
+    var frac=(e.clientX-r.left)/r.width;
+    var off=Math.round(x0+ (frac*W-padL)/(W-padL-padR)*(x1-x0));
+    off=Math.max(x0,Math.min(x1,off));
+    setDate(addDaysISO(state.anchor,off),false);
+  });
+}
+function renderFortnight(){
+  var p=state.profiles[state.active], rows="";
+  for(var i=0;i<14;i++){
+    var d=addDaysISO(state.date,i), b=bioFor(p.dob,d);
+    rows+='<tr'+(i===0?' class="selected"':"")+'><td><button type="button" data-date="'+d+'">'+
+      esc(fmtDate(d))+'</button></td><td class="phys">'+pct(b.phys)+'</td><td class="emo">'+pct(b.emo)+
+      '</td><td class="int">'+pct(b.int)+'</td><td>'+esc(b.physPhase)+'</td></tr>';
+  }
+  $("fortnight").innerHTML='<table><thead><tr><th>Date</th><th>Physical</th><th>Emotional</th>'+
+    '<th>Intellectual</th><th>Physical phase</th></tr></thead><tbody>'+rows+"</tbody></table>";
+  Array.prototype.forEach.call($("fortnight").querySelectorAll("button[data-date]"),function(btn){
+    btn.addEventListener("click",function(){setDate(btn.getAttribute("data-date"),true);});
+  });
+}
+function renderCompat(){
+  var a=bioFor(state.profiles[0].dob,state.date), b=bioFor(state.profiles[1].dob,state.date);
+  if(!a||!b){
+    $("compat").innerHTML='<p class="muted">Enter both birth dates to compare the two traditional charts side by side.</p>';
+    return;
+  }
+  var diffs=CYCLES.map(function(c){return Math.abs(a[c.key]-b[c.key]);});
+  var score=Math.round(100-(diffs[0]+diffs[1]+diffs[2])/3/2);
+  var note=score>=75?"Your waves are running closely together on this date — in the old books that meant an easy day to train as a pair, at whatever readiness allows.":
+    score>=45?"Your waves are partly out of step — one of you may feel like leading while the other prefers technique work. Readiness still decides each person’s load.":
+    "Your waves are well out of step on this date — traditionally a day to pace yourselves independently rather than matching each other rep for rep.";
+  $("compat").innerHTML='<p><strong>'+esc(state.profiles[0].name||"Profile A")+'</strong> physical '+pct(a.phys)+
+    ' · <strong>'+esc(state.profiles[1].name||"Profile B")+'</strong> physical '+pct(b.phys)+
+    ' · traditional “compatibility” <strong>'+score+'%</strong> (wave closeness, entertainment only).</p><p>'+note+'</p>';
+}
+
+/* ---------- readiness ---------- */
+var R_FIELDS=["sleepHours","sleepQuality","soreness","energy","stress","yesterdayRpe","pain","illness"];
+function loadReadinessInputs(){
+  var r=state.profiles[state.active].readiness;
+  R_FIELDS.forEach(function(f){ $("r-"+f).value=r[f]; });
+  syncOutputs();
+}
+function syncOutputs(){
+  ["sleepQuality","soreness","energy","stress","yesterdayRpe"].forEach(function(f){
+    $("o-"+f).textContent=$("r-"+f).value;
+  });
+}
+function readinessResult(r){
+  var score=100,factors=[];
+  function deduct(n,label){ if(n>0){score-=n;factors.push(label+" (−"+n+")");} }
+  if(r.sleepHours<6) deduct(25,"Under 6 hours’ sleep");
+  else if(r.sleepHours<7) deduct(15,"Under 7 hours’ sleep");
+  else if(r.sleepHours<8) deduct(5,"Under 8 hours’ sleep");
+  deduct((5-r.sleepQuality)*4,"Sleep quality "+r.sleepQuality+"/5");
+  deduct(r.soreness*3,"Soreness "+r.soreness+"/10");
+  deduct((5-r.energy)*6,"Energy "+r.energy+"/5");
+  deduct((r.stress-1)*5,"Stress "+r.stress+"/5");
+  if(r.yesterdayRpe>=9) deduct(15,"Near-maximal session yesterday");
+  else if(r.yesterdayRpe===8) deduct(10,"Hard session yesterday (RPE 8)");
+  else if(r.yesterdayRpe===7) deduct(5,"Solid session yesterday (RPE 7)");
+  if(r.pain==="mild") deduct(15,"Mild pain niggle");
+  else if(r.pain==="moderate") deduct(35,"Moderate pain altering movement");
+  if(r.illness==="mild") deduct(20,"Mild illness symptoms");
+  var override=null;
+  if(r.pain==="severe") override="Severe, sharp or new joint pain";
+  if(r.illness==="systemic") override="Systemic illness (fever / chest / body aches)";
+  score=Math.max(0,Math.min(100,Math.round(score)));
+  var rag=override?"red":(score>=75?"green":(score>=50?"amber":"red"));
+  return{score:score,rag:rag,factors:factors,override:override};
+}
+var RAG_PLANS={
+  green:{title:"● GREEN — train as planned",body:
+    "<p><strong>09:30 session:</strong> full warm-up, then the planned work. If heavy hinges or carries were already in the plan, today can carry them — top sets RPE 7–8, 2–3 reps in reserve, crisp form.</p>"+
+    "<p><strong>16:15 session:</strong> second helping, not a repeat maximum — presses, get-ups, squats or carries at RPE 6–7, different emphasis from the morning.</p>"},
+  amber:{title:"▲ AMBER — technique and moderation",body:
+    "<p><strong>09:30 session:</strong> keep the appointment, change the dose — moderate bells, about 60–70% of planned sets, RPE capped near 6, longer rests. Perfect day for get-up practice, press ladders and tidy swing technique.</p>"+
+    "<p><strong>16:15 session:</strong> light and short — mobility, easy carries, a walk — or skip it guilt-free if the morning told you enough.</p>"},
+  red:{title:"■ RED — recover, don’t force it",body:
+    "<p>No maximal or heavy work today. Walk, gentle mobility, breathing practice, easy cycling — or full rest. One recovered day protects the next month of training; one forced day can cost it.</p>"+
+    "<p>If pain or illness is the reason and it persists or worsens, get checked rather than training around it indefinitely.</p>"}
+};
+function entryKey(){ return state.active+"|"+state.date; }
+function answersMatch(a,b){
+  if(!a||!b) return false;
+  return R_FIELDS.every(function(f){ return String(a[f])===String(b[f]); });
+}
+function renderReadiness(){
+  /* Preview only: rendering NEVER creates or overwrites a logged entry.
+     Entries are written solely by the explicit Log/Update button below. */
+  var r=state.profiles[state.active].readiness, res=readinessResult(r), plan=RAG_PLANS[res.rag];
+  var entry=state.entries[entryKey()], who=state.profiles[state.active].name||"this profile";
+  $("ragBox").innerHTML='<div class="rag '+res.rag+'"><div class="verdict">'+plan.title+
+    ' <span class="small">(readiness '+res.score+'/100)</span></div>'+
+    (res.override?'<p><strong>Override:</strong> '+esc(res.override)+' — Red regardless of score.</p>':"")+
+    plan.body+
+    '<p class="small"><strong>What moved the score:</strong> '+
+    (res.factors.length?esc(res.factors.join(" · ")):"nothing deducted — sleep, soreness, energy and load all look good.")+
+    '</p><p class="small muted">The biorhythm chart played no part in this verdict.</p></div>';
+  $("logReadinessBtn").textContent=(entry?"Update logged readiness for ":"Log readiness for ")+fmtDate(state.date);
+  $("removeReadinessBtn").hidden=!entry;
+  if(!entry){
+    $("logStatus").textContent="Not logged yet for "+who+" on "+fmtDate(state.date)+
+      ". The verdict above is a preview only — the week planner, printable summary and export "+
+      "show \u201CNo readiness yet\u201D for this day until you press Log.";
+  }else if(entry.score===res.score&&entry.rag===res.rag&&(!entry.answers||answersMatch(entry.answers,r))){
+    $("logStatus").textContent="Logged for "+who+" on "+fmtDate(state.date)+": "+
+      entry.rag.toUpperCase()+" "+entry.score+"/100. Changing the answers above will not change "+
+      "the logged entry until you press \u201CUpdate logged readiness\u201D.";
+  }else{
+    $("logStatus").textContent="Logged for "+who+" on "+fmtDate(state.date)+": "+
+      entry.rag.toUpperCase()+" "+entry.score+"/100. The answers above now preview "+
+      res.rag.toUpperCase()+" "+res.score+"/100 — the logged entry stays as it is until you press "+
+      "\u201CUpdate logged readiness\u201D.";
+  }
+}
+$("logReadinessBtn").addEventListener("click",function(){
+  var r=state.profiles[state.active].readiness, res=readinessResult(r), answers={};
+  R_FIELDS.forEach(function(f){ answers[f]=r[f]; });
+  state.entries[entryKey()]={score:res.score,rag:res.rag,answers:answers};
+  saveState();
+  renderReadiness(); renderWeek(); renderPrint();
+});
+$("removeReadinessBtn").addEventListener("click",function(){
+  delete state.entries[entryKey()];
+  saveState();
+  renderReadiness(); renderWeek(); renderPrint();
+});
+
+/* ---------- week planner ---------- */
+var SESSION_TYPES=["Two sessions","Morning only","Afternoon only","Technique / light","Walk / mobility","Rest / walk","Karate / other sport"];
+function mondayOf(dateISO){
+  var t=parseISO(dateISO), dow=(new Date(t).getUTCDay()+6)%7;
+  return addDaysISO(dateISO,-dow);
+}
+function renderWeek(){
+  var mon=mondayOf(state.date), p=state.profiles[state.active], html="";
+  for(var i=0;i<7;i++){
+    var d=addDaysISO(mon,i), b=bioFor(p.dob,d), entry=state.entries[state.active+"|"+d];
+    var dow=new Date(parseISO(d)).toLocaleDateString("en-GB",{weekday:"short",timeZone:"UTC"});
+    html+='<div class="day'+(d===todayISO()?" today":"")+'"><div class="dow">'+dow+' '+esc(fmtShort(d))+'</div>';
+    if(b){
+      var left=b.phys>=0?50:50+b.phys/2;
+      html+='<div class="mini" role="img" aria-label="Traditional physical cycle '+Math.round(b.phys)+' percent">'+
+        '<i style="left:'+left+'%;width:'+(Math.abs(b.phys)/2)+'%"></i></div>'+
+        '<div class="small muted">Physical (traditional) '+pct(b.phys)+'</div>';
+    } else html+='<div class="small muted">No birth date for chart</div>';
+    html+='<p>'+(entry?'<span class="pill '+esc(entry.rag)+'">'+esc(String(entry.rag).toUpperCase())+' '+Math.round(+entry.score||0)+'</span>'
+      :'<span class="pill none">No readiness yet</span>')+'</p>';
+    html+='<label for="plan-'+i+'">Planned</label><select id="plan-'+i+'" data-day="'+i+'">'+
+      SESSION_TYPES.map(function(t){return '<option'+(state.planned[i]===t?" selected":"")+'>'+t+'</option>';}).join("")+
+      '</select></div>';
+  }
+  $("weekGrid").innerHTML=html;
+  Array.prototype.forEach.call($("weekGrid").querySelectorAll("select[data-day]"),function(sel){
+    sel.addEventListener("change",function(){state.planned[sel.getAttribute("data-day")]=sel.value;saveState();renderPrint();});
+  });
+}
+
+/* ---------- women’s optional tracking ---------- */
+var SYMPTOMS=[["cramps","Cramps"],["headache","Headache"],["fatigue","Fatigue"],["mood","Low mood / irritability"],["sleep","Poor sleep"]];
+function renderSymptoms(){
+  var w=state.profiles[state.active].women;
+  $("w-lastPeriod").value=w.lastPeriod; $("w-cycleLen").value=w.cycleLen;
+  $("symptomBox").innerHTML="<h3 style='margin-top:0'>Symptoms today (0 none – 3 severe)</h3>"+
+    SYMPTOMS.map(function(s){
+      return '<label for="sym-'+s[0]+'">'+s[1]+'</label><select id="sym-'+s[0]+'">'+
+        [0,1,2,3].map(function(n){return '<option value="'+n+'"'+(w.symptoms[s[0]]===n?" selected":"")+'>'+
+          ["None","Mild","Moderate","Severe"][n]+'</option>';}).join("")+"</select>";
+    }).join("");
+  SYMPTOMS.forEach(function(s){
+    $("sym-"+s[0]).addEventListener("change",function(e){
+      state.profiles[state.active].women.symptoms[s[0]]=+e.target.value; saveState(); renderWomenEstimate(); renderPrint();
+    });
+  });
+  renderWomenEstimate();
+}
+function womenEstimateText(w,dateISO){
+  if(!w.lastPeriod) return null;
+  var diff=diffDays(w.lastPeriod,dateISO);
+  if(diff===null||diff<0) return "That start date is after the chart date — check it, or leave tracking blank.";
+  var len=Math.max(15,Math.min(60,w.cycleLen||28));
+  var day=(diff%len)+1, ov=len-14, phase;
+  if(day<=5) phase="menstrual / early follicular";
+  else if(day<ov-1) phase="follicular";
+  else if(day<=ov+1) phase="around ovulation";
+  else phase="luteal";
+  return "Estimated cycle day "+day+" of ~"+len+" — "+phase+" phase. This is a calendar estimate assuming a regular cycle; it is not a diagnosis, contraception, or a training prescription.";
+}
+function renderWomenEstimate(){
+  var w=state.profiles[state.active].women, est=womenEstimateText(w,state.date);
+  var worst=Math.max.apply(null,SYMPTOMS.map(function(s){return w.symptoms[s[0]];}));
+  var advice=worst>=3?"Severe symptoms today: treat it as a Red/Amber readiness day, prioritise rest, heat and fluids, and seek medical advice if this is new, worsening or disruptive.":
+    worst===2?"Moderate symptoms: trim load or impact, add rests, and let the readiness colour set the ceiling.":
+    worst===1?"Mild symptoms: train as readiness allows; small tweaks (heat, food, fluids, longer warm-up) often suffice.":
+    "No symptoms logged — train exactly as readiness suggests, whatever the calendar estimate says.";
+  $("womenEstimate").innerHTML=(est?'<p><strong>Estimate:</strong> '+esc(est)+"</p>":
+    '<p class="muted">No period date entered — no estimate shown. Symptom-led training works without one.</p>')+
+    "<p>"+advice+"</p>";
+}
+
+/* ---------- print summary ---------- */
+function renderPrint(){
+  var mon=mondayOf(state.date), rows="";
+  for(var i=0;i<7;i++){
+    var d=addDaysISO(mon,i);
+    var cells=state.profiles.map(function(p,pi){
+      var b=bioFor(p.dob,d), e=state.entries[pi+"|"+d];
+      return "<td>"+(b?pct(b.phys):"—")+"<br>"+(e?esc(String(e.rag).toUpperCase())+" "+Math.round(+e.score||0):"No readiness yet")+"</td>";
+    }).join("");
+    rows+="<tr><td>"+esc(fmtDate(d))+"</td>"+cells+"<td>"+esc(state.planned[i])+"</td></tr>";
+  }
+  var summaries=state.profiles.map(function(p,pi){
+    var b=bioFor(p.dob,state.date), logged=state.entries[pi+"|"+state.date],
+      est=womenEstimateText(p.women,state.date);
+    return "<h3>"+esc(p.name||("Profile "+(pi+1)))+"</h3><p>"+
+      (logged?"Logged readiness "+Math.round(+logged.score||0)+"/100 — <strong>"+
+        esc(String(logged.rag).toUpperCase())+"</strong>."
+        :"No readiness yet for "+esc(fmtDate(state.date))+" (preview answers are not recorded until logged).")+
+      " Traditional chart "+(b?
+      ("physical "+pct(b.phys)+", emotional "+pct(b.emo)+", intellectual "+pct(b.int)):"not entered")+
+      " (curiosity only, not a predictor)."+(est?" "+esc(est):"")+"</p>";
+  }).join("");
+  $("printSummary").innerHTML="<h2>Biorhythm &amp; Training — one-page summary</h2>"+
+    "<p>Chart date: "+esc(fmtDate(state.date))+". Readiness decides training; the traditional "+
+    "biorhythm chart is unproven and shown for interest only.</p>"+summaries+
+    "<table><thead><tr><th>Day</th><th>"+esc(state.profiles[0].name||"Profile A")+
+    " physical / readiness</th><th>"+esc(state.profiles[1].name||"Profile B")+
+    " physical / readiness</th><th>Planned</th></tr></thead><tbody>"+rows+"</tbody></table>"+
+    "<p>Green: train as planned, RPE 7–8 top sets. Amber: technique, moderate bells, fewer sets. "+
+    "Red: walk, mobility or rest. Stop and seek urgent care for chest pain, faintness, severe "+
+    "breathlessness or sudden sharp pain.</p>"+
+    "<h3>Sceptic checklist</h3><ul>"+
+    "<li>Prediction written down before the outcome?</li>"+
+    "<li>All days counted, not just the hits?</li>"+
+    "<li>How often would this happen by chance (base rate)?</li>"+
+    "<li>Could sleep, soreness, illness or load explain it?</li>"+
+    "<li>Is the claim specific enough to ever be wrong?</li>"+
+    "<li>Blinded, pre-registered evidence — or testimonials?</li></ul>";
+}
+
+/* ---------- wiring ---------- */
+function setDate(iso,resetAnchor){
+  if(!iso||parseISO(iso)===null) return;
+  state.date=iso;
+  if(resetAnchor){state.anchor=iso;$("scrub").value=0;}
+  else $("scrub").value=diffDays(state.anchor,iso);
+  $("targetDate").value=iso;
+  saveState();
+  renderProfiles(); renderAll(false);
+}
+function renderAll(reloadInputs){
+  renderHeadings(); renderGauges(); renderReadiness(); renderWeek();
+  if(reloadInputs){loadReadinessInputs();renderSymptoms();}
+  else renderWomenEstimate();
+  renderPrint();
+}
+function setActive(i){
+  state.active=i; saveState(); syncTabs(); renderProfiles(); renderAll(true);
+}
+$("tab0").addEventListener("click",function(){setActive(0);});
+$("tab1").addEventListener("click",function(){setActive(1);});
+$("targetDate").addEventListener("change",function(e){setDate(e.target.value,true);});
+$("prevDay").addEventListener("click",function(){setDate(addDaysISO(state.date,-1),true);});
+$("nextDay").addEventListener("click",function(){setDate(addDaysISO(state.date,1),true);});
+$("todayBtn").addEventListener("click",function(){setDate(todayISO(),true);});
+$("scrub").addEventListener("input",function(e){setDate(addDaysISO(state.anchor,+e.target.value),false);});
+R_FIELDS.forEach(function(f){
+  $("r-"+f).addEventListener("input",function(e){
+    var r=state.profiles[state.active].readiness;
+    r[f]=(f==="pain"||f==="illness")?e.target.value:+e.target.value;
+    saveState();
+    syncOutputs(); renderReadiness(); renderWeek(); renderPrint();
+  });
+});
+$("w-lastPeriod").addEventListener("change",function(e){
+  state.profiles[state.active].women.lastPeriod=e.target.value; saveState(); renderWomenEstimate(); renderPrint();
+});
+$("w-cycleLen").addEventListener("input",function(e){
+  state.profiles[state.active].women.cycleLen=+e.target.value||28; saveState(); renderWomenEstimate(); renderPrint();
+});
+
+/* ---------- sceptic self-test tally ---------- */
+function renderTally(){
+  var cats=[["high","High"],["low","Low"],["critical","Critical"],["mid","In between"]];
+  var totalHit=0,total=0,rows="";
+  cats.forEach(function(c){
+    var t=state.tally[c[0]]||{hit:0,miss:0}, n=t.hit+t.miss;
+    totalHit+=t.hit; total+=n;
+    rows+="<tr><td>"+c[1]+"</td><td>"+t.hit+"</td><td>"+t.miss+"</td><td>"+
+      (n?Math.round(t.hit/n*100)+"%":"—")+"</td></tr>";
+  });
+  $("tallyBox").innerHTML="<h3 style='margin-top:0'>Your tally so far</h3>"+
+    (total===0?'<p class="muted">No days logged yet. Record the prediction before the session, then add the result here — every day, not just the hits.</p>':
+    "<table><thead><tr><th>Prediction</th><th>Matched</th><th>Didn’t</th><th>Hit rate</th></tr></thead><tbody>"+
+    rows+"</tbody></table><p><strong>Overall: "+totalHit+" of "+total+" matched ("+
+    Math.round(totalHit/total*100)+"%).</strong> "+
+    (total<20?"Keep going — under 20 days, luck dominates. Aim for 8–12 weeks of training days.":
+     "Compare that with chance: a vague prediction can “match” half the time or more by luck alone. "+
+     "Ask whether the chart beat what sleep and soreness already told you.")+"</p>");
+}
+$("tally-add").addEventListener("click",function(){
+  var cat=$("tally-cat").value, out=$("tally-outcome").value;
+  if(!state.tally[cat]) state.tally[cat]={hit:0,miss:0};
+  state.tally[cat][out==="hit"?"hit":"miss"]++;
+  saveState();
+  renderTally();
+});
+$("tally-clear").addEventListener("click",function(){
+  state.tally={high:{hit:0,miss:0},low:{hit:0,miss:0},critical:{hit:0,miss:0},mid:{hit:0,miss:0}};
+  saveState();
+  renderTally();
+});
+
+/* ---------- import sanitisation: never trust a file, even our own export ---------- */
+function clampNum(v,lo,hi,fallback){ var n=+v; return isFinite(n)?Math.max(lo,Math.min(hi,n)):fallback; }
+function sanitizeState(s){
+  function cleanReadiness(r){
+    r=(r&&typeof r==="object")?r:{};
+    return{
+      sleepHours:clampNum(r.sleepHours,0,16,7.5),
+      sleepQuality:Math.round(clampNum(r.sleepQuality,1,5,3)),
+      soreness:Math.round(clampNum(r.soreness,0,10,3)),
+      energy:Math.round(clampNum(r.energy,1,5,3)),
+      stress:Math.round(clampNum(r.stress,1,5,3)),
+      yesterdayRpe:Math.round(clampNum(r.yesterdayRpe,0,10,6)),
+      pain:["none","mild","moderate","severe"].indexOf(r.pain)>=0?r.pain:"none",
+      illness:["none","mild","systemic"].indexOf(r.illness)>=0?r.illness:"none"};
+  }
+  function cleanProfile(p,fallbackName){
+    p=(p&&typeof p==="object")?p:{};
+    var w=(p.women&&typeof p.women==="object")?p.women:{};
+    var sym=(w.symptoms&&typeof w.symptoms==="object")?w.symptoms:{};
+    var symptoms={};
+    ["cramps","headache","fatigue","mood","sleep"].forEach(function(k){
+      symptoms[k]=Math.round(clampNum(sym[k],0,3,0));});
+    return{
+      name:typeof p.name==="string"?p.name.slice(0,60):fallbackName,
+      sex:["man","woman","unspecified"].indexOf(p.sex)>=0?p.sex:"unspecified",
+      dob:(typeof p.dob==="string"&&parseISO(p.dob)!==null)?p.dob:"",
+      demo:p.demo===true,
+      readiness:cleanReadiness(p.readiness),
+      women:{
+        lastPeriod:(typeof w.lastPeriod==="string"&&parseISO(w.lastPeriod)!==null)?w.lastPeriod:"",
+        cycleLen:Math.round(clampNum(w.cycleLen,15,60,28)),
+        symptoms:symptoms}};
+  }
+  var entries={};
+  if(s.entries&&typeof s.entries==="object"){
+    Object.keys(s.entries).slice(0,1000).forEach(function(k){
+      if(!/^[01]\|\d{4}-\d{2}-\d{2}$/.test(k)) return;
+      var e=s.entries[k]; if(!e||typeof e!=="object") return;
+      if(["green","amber","red"].indexOf(e.rag)<0) return;
+      entries[k]={rag:e.rag,score:Math.round(clampNum(e.score,0,100,0))};
+      if(e.answers&&typeof e.answers==="object") entries[k].answers=cleanReadiness(e.answers);
+    });
+  }
+  var planned={}, defaults=["Two sessions","Two sessions","Two sessions","Two sessions","Two sessions","Rest / walk","Rest / walk"];
+  for(var i=0;i<7;i++){
+    var v=s.planned?s.planned[i]:null;
+    planned[i]=SESSION_TYPES.indexOf(v)>=0?v:defaults[i];
+  }
+  var tally={};
+  ["high","low","critical","mid"].forEach(function(c){
+    var t=(s.tally&&typeof s.tally==="object"&&s.tally[c])?s.tally[c]:{};
+    tally[c]={hit:Math.round(clampNum(t.hit,0,100000,0)),miss:Math.round(clampNum(t.miss,0,100000,0))};
+  });
+  return{
+    active:s.active===1?1:0,
+    date:(typeof s.date==="string"&&parseISO(s.date)!==null)?s.date:todayISO(),
+    anchor:(typeof s.date==="string"&&parseISO(s.date)!==null)?s.date:todayISO(),
+    profiles:[cleanProfile(s.profiles[0],"Profile A"),cleanProfile(s.profiles[1],"Profile B")],
+    entries:entries,tally:tally,planned:planned};
+}
+
+/* ---------- browser-local persistence (standalone file only) ---------- */
+var STORAGE_KEY="biorhythm-training:v1:state";
+var storageAvailable=false;
+function showStorageWarning(message){
+  var warning=$("storageWarning"), status=$("storageStatus");
+  if(warning){ warning.hidden=false; warning.textContent=message; }
+  if(status) status.textContent=message;
+}
+function storageUnavailableMessage(){
+  return "Browser saving is unavailable in this browser/session (for example private browsing, "+
+    "blocked site data, or a file-access restriction). You can still use the page in this tab; "+
+    "export JSON before closing it if you want to keep your entries.";
+}
+function testStorage(){
+  try{
+    var testKey=STORAGE_KEY+":test";
+    window.localStorage.setItem(testKey,"1");
+    window.localStorage.removeItem(testKey);
+    return true;
+  }catch(e){ return false; }
+}
+function saveState(){
+  if(!storageAvailable) return false;
+  try{
+    window.localStorage.setItem(STORAGE_KEY,JSON.stringify({
+      app:"biorhythm-training",version:1,savedAt:new Date().toISOString(),state:state
+    }));
+    return true;
+  }catch(e){
+    storageAvailable=false;
+    showStorageWarning(storageUnavailableMessage());
+    return false;
+  }
+}
+function removeSavedState(){
+  if(!storageAvailable) return false;
+  try{
+    window.localStorage.removeItem(STORAGE_KEY);
+    return true;
+  }catch(e){
+    storageAvailable=false;
+    showStorageWarning(storageUnavailableMessage());
+    return false;
+  }
+}
+function loadSavedState(){
+  storageAvailable=testStorage();
+  if(!storageAvailable){
+    showStorageWarning(storageUnavailableMessage());
+    return;
+  }
+  var status=$("storageStatus");
+  if(status) status.textContent="Browser saving is on for this browser on this device. Export JSON for a backup or transfer copy.";
+  try{
+    var raw=window.localStorage.getItem(STORAGE_KEY);
+    if(!raw) return;
+    var data=JSON.parse(raw), saved=data&&data.state?data.state:data;
+    if(!saved||!Array.isArray(saved.profiles)||saved.profiles.length!==2) throw new Error("shape");
+    state=sanitizeState(saved);
+  }catch(e){
+    showStorageWarning("The browser-saved copy could not be read, so the page has opened with its "+
+      "sample profiles. Import a JSON backup if you have one; making a change will replace the unreadable saved copy.");
+  }
+}
+
+/* export / import / clear / print */
+$("exportBtn").addEventListener("click",function(){
+  var blob=new Blob([JSON.stringify({app:"biorhythm-training",version:1,state:state},null,2)],{type:"application/json"});
+  var a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+  a.download="biorhythm-training.json"; document.body.appendChild(a); a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
+  $("dataMsg").textContent="Exported. Keep the file somewhere private — it contains any birth dates you entered.";
+});
+$("importFile").addEventListener("change",function(e){
+  var file=e.target.files[0]; if(!file) return;
+  file.text().then(function(text){
+    var data=JSON.parse(text), s=data.state||data;
+    if(!s||!Array.isArray(s.profiles)||s.profiles.length!==2) throw new Error("shape");
+    state=sanitizeState(s);
+    saveState();
+    $("targetDate").value=state.date; $("scrub").value=0;
+    renderProfiles(); renderAll(true); renderTally();
+    $("dataMsg").textContent=storageAvailable?"Imported and saved in this browser.":"Imported for this tab; browser saving is unavailable, so export before closing.";
+  }).catch(function(){ $("dataMsg").textContent="That file couldn’t be imported — it doesn’t look like an export from this page."; });
+  e.target.value="";
+});
+var clearArmed=false;
+$("clearBtn").addEventListener("click",function(){
+  if(!clearArmed){clearArmed=true;this.textContent="Tap again to clear everything";
+    $("dataMsg").textContent="This removes names, birth dates, readiness, plans and tally from the page and deletes the browser-saved copy.";return;}
+  clearArmed=false;this.textContent="Clear everything";
+  state={active:0,date:todayISO(),anchor:todayISO(),
+    profiles:[
+      {name:"Profile A",sex:"unspecified",dob:"",demo:false,readiness:blankReadiness(),women:blankWomen()},
+      {name:"Profile B",sex:"unspecified",dob:"",demo:false,readiness:blankReadiness(),women:blankWomen()}],
+    entries:{},tally:{high:{hit:0,miss:0},low:{hit:0,miss:0},critical:{hit:0,miss:0},mid:{hit:0,miss:0}},
+    planned:{0:"Two sessions",1:"Two sessions",2:"Two sessions",3:"Two sessions",4:"Two sessions",5:"Rest / walk",6:"Rest / walk"}};
+  removeSavedState();
+  $("targetDate").value=state.date;$("scrub").value=0;
+  renderProfiles();renderAll(true);renderTally();
+  $("dataMsg").textContent=storageAvailable?"Cleared. The page is back to blank profiles and the browser-saved copy has been deleted.":"Cleared for this tab. Browser saving was unavailable, so there was no browser-saved copy to delete.";
+});
+$("printBtn").addEventListener("click",function(){
+  renderPrint();
+  $("printSummary").classList.add("show");
+  $("dataMsg").textContent="Summary prepared below — use your browser menu’s print option and it will come out on one page, sceptic checklist included.";
+  $("printSummary").scrollIntoView({behavior:"smooth",block:"start"});
+});
+
+/* init */
+loadSavedState();
+$("targetDate").value=state.date;
+renderProfiles();
+renderAll(true);
+renderTally();
+</script>
+</body>
+</html>
